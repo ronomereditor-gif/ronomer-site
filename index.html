@@ -177,7 +177,7 @@ const HS=ORDER.map(n=>feat.find(r=>r.he===n)).filter(r=>r&&(r.loop||r.tl));const
 sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="${HSRC[r.he]||r.loop||r.tl}"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];
 const go=n=>{const prev=hi;hi=(n+HS.length)%HS.length;const v=S[hi].querySelector("video");v.preload="auto";
- const dur=v.duration||10,st=HST[HS[hi].he];try{v.currentTime=st!=null?st:Math.max(0,Math.random()*Math.max(0,dur-5))}catch(e){}v.play().catch(()=>{});S[hi].classList.add("on");
+ const dur=v.duration||10,st=HST[HS[hi].he];const seek=()=>{try{v.currentTime=st!=null?st:Math.max(0,Math.random()*Math.max(0,(v.duration||10)-5))}catch(e){}};if(v.readyState<1)v.addEventListener("loadedmetadata",seek,{once:true});seek();v.play().catch(()=>{});S[hi].classList.add("on");
  if(prev>=0){const pv=S[prev];pv.classList.remove("on");setTimeout(()=>pv.querySelector("video").pause(),1200)}
  const nx=S[(hi+1)%HS.length].querySelector("video");if(nx.preload!=="auto"){nx.preload="auto";nx.load()}
  setTimeout(()=>go(hi+1),3800)};

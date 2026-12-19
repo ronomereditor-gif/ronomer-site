@@ -56,6 +56,9 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 #reel .sl.on{opacity:1}
 #reel .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px) brightness(.38)}
 #reel .ps{position:absolute;top:50%;inset-inline-end:clamp(20px,8vw,140px);transform:translateY(-50%);height:min(74vh,760px);width:auto;max-width:44vw;object-fit:contain;box-shadow:0 30px 80px #000c}
+#reel .wide .bg{inset:0;width:100%;height:100%;filter:brightness(.75)}
+#reel .wide .ps{display:none}
+@media(max-width:720px){#reel .wide .bg{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(36px) brightness(.38)}#reel .wide .ps{display:block;height:auto;width:94vw;max-width:94vw}}
 #reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000)}
 @media(max-width:720px){#reel .ps{inset-inline-end:auto;left:50%;right:auto;top:44%;transform:translate(-50%,-50%);height:58vh;max-width:78vw}}
 .hero .cap{position:relative;z-index:2;padding-bottom:clamp(36px,8vh,80px);width:100%}
@@ -64,7 +67,7 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 .hero .play{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;text-decoration:none;border-bottom:1px solid #fff6;padding-bottom:4px}
 </style>
 <header class="hero" id="top">
-  <div class="frame" id="reel"><div class="sl"><img class="bg" src="img/poster-korin.jpg" alt=""><img class="ps" src="img/poster-korin.jpg" alt="קורין אלאל – סיבוב פרידה"></div><div class="sl"><img class="bg" src="img/poster-odio.jpg" alt=""><img class="ps" src="img/poster-odio.jpg" alt="One Day in October"></div><div class="sl"><img class="bg" src="img/poster-naomi.jpg" alt=""><img class="ps" src="img/poster-naomi.jpg" alt="נעמי שמר: בין דשא לאבן"></div><div class="sl"><img class="bg" src="img/poster-zarim.jpg" alt=""><img class="ps" src="img/poster-zarim.jpg" alt="זרים מושלמים"></div><div class="sl"><img class="bg" src="img/poster-orna.jpg" alt=""><img class="ps" src="img/poster-orna.jpg" alt="אורנה ואלה"></div><div class="sl"><img class="bg" src="img/poster-he.jpg" alt=""><img class="ps" src="img/poster-he.jpg" alt="גשם בעיניים"></div></div>
+  <div class="frame" id="reel"><div class="sl"><img class="bg" src="img/poster-korin.jpg" alt=""><img class="ps" src="img/poster-korin.jpg" alt="קורין אלאל – סיבוב פרידה"></div><div class="sl"><img class="bg" src="img/poster-odio.jpg" alt=""><img class="ps" src="img/poster-odio.jpg" alt="One Day in October"></div><div class="sl"><img class="bg" src="img/poster-naomi.jpg" alt=""><img class="ps" src="img/poster-naomi.jpg" alt="נעמי שמר: בין דשא לאבן"></div><div class="sl"><img class="bg" src="img/poster-zarim.jpg" alt=""><img class="ps" src="img/poster-zarim.jpg" alt="זרים מושלמים"></div><div class="sl wide"><img class="bg" src="img/poster-manayek.jpg" alt=""><img class="ps" src="img/poster-manayek.jpg" alt="מנאייכ"></div><div class="sl"><img class="bg" src="img/poster-orna.jpg" alt=""><img class="ps" src="img/poster-orna.jpg" alt="אורנה ואלה"></div><div class="sl"><img class="bg" src="img/poster-he.jpg" alt=""><img class="ps" src="img/poster-he.jpg" alt="גשם בעיניים"></div></div>
   <div class="wrap cap">
     <h1><span lang="he">רון עומר · במאי ועורך</span><span lang="en">Ron Omer · Director &amp; Editor</span></h1>
     <a class="play" href="#work"><span lang="he">לעבודות ↓</span><span lang="en">See the work ↓</span></a>

@@ -22,6 +22,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 </style>
 </head>
 <body>
+<div id="lb" hidden role="dialog" aria-modal="true"><button class="x" aria-label="סגירה">×</button><div class="in"></div></div>
+
 
 <style>
 nav{position:fixed;top:0;inset-inline:0;z-index:9;background:linear-gradient(#000c,#0000)}
@@ -89,6 +91,15 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 .feat .ct{position:relative;z-index:1;padding:28px 26px;display:flex;flex-direction:column;gap:10px}
 .feat .cn{font-size:clamp(26px,2.6vw,36px);font-weight:700;line-height:1.05;color:#f2efe9}
 .feat .cr{font-size:12px;letter-spacing:.04em;color:#ffffffa0}
+.feat .tr{margin-top:10px;background:none;border:1px solid #ffffff40;color:var(--fg,#eee);font:inherit;font-size:13px;letter-spacing:.04em;padding:6px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.feat .tr:hover{border-color:#fff;background:#ffffff10}
+#lb{position:fixed;inset:0;z-index:100;background:#000e;display:flex;align-items:center;justify-content:center;padding:4vw}
+#lb[hidden]{display:none}
+#lb .in{width:min(1200px,100%);aspect-ratio:16/9;background:#000}
+#lb .in iframe,#lb .in video{width:100%;height:100%;border:0;display:block}
+#lb .x{position:absolute;top:18px;inset-inline-end:22px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer}
+.trailer{margin-top:22px;aspect-ratio:16/9;background:#000}
+.trailer video{width:100%;height:100%;display:block}
 .feat h2{font-size:clamp(18px,1.8vw,22px);font-weight:400;margin-top:14px}
 .feat .m{font-size:14px;color:var(--mute);margin-top:4px}
 </style>
@@ -134,6 +145,7 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
     <h2><span lang="he">גשם בעיניים</span><span lang="en">Rain in Her Eyes</span></h2>
     <p lang="he">סרט על הסופרת דבורה עומר, אמו של הבמאי. 1943, קיבוץ מעוז חיים: ילדה בת 11 מתייתמת, והאירוע הזה מעצב את כל מה שתכתוב. פרס אופיר לסרט התיעודי ופרס סרט הביכורים בדוקאביב, 2020. 60 דקות.</p>
     <p lang="en">A film about writer Devorah Omer, the director's mother. Kibbutz Ma'oz Haim, 1943: an 11-year-old girl is orphaned, and that event shapes everything she will write. Ophir Award for Best Documentary and Best Debut at Docaviv, 2020. 60 min, English subtitles.</p>
+    <div class="trailer"><video src="img/trailer-geshem.mp4" poster="img/trailer-geshem.jpg" controls preload="none" playsinline></video></div>
     <div class="opt">
       <h3><span lang="he">הקרנה + שיחה עם הבמאי</span><span lang="en">Screening + talk with the director</span></h3>
       <p lang="he">הסרט ואחריו 40–60 דקות של שיחה, לפי מעורבות הקהל.</p>
@@ -187,19 +199,19 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 {
 /* כדי להוסיף סטיל: לשים קובץ ליד index.html ולכתוב את שמו בשדה img */
 const feat=[
- {he:"קורין אלאל – סיבוב פרידה",en:"Korin Allal – Farewell Tour",mhe:"יוצר ועורך · סדרה תיעודית",men:"Creator & editor · Documentary series",img:"img/poster-korin.jpg"},
  {he:"נעמי שמר: בין דשא לאבן",en:"Naomi Shemer: Between Grass and Stone",mhe:"בימוי, תסריט ועריכה · תיעודי",men:"Director, writer, editor · Documentary",img:"img/poster-naomi.jpg"},
- {he:"One Day in October",en:"One Day in October",mhe:"עריכה · סדרה · בימוי: עודד דוידוב · HBO Max",men:"Editor · Series · Dir. Oded Davidoff · HBO Max",img:"img/poster-odio.jpg"},
- {he:"זרים מושלמים",en:"Perfect Strangers",mhe:"עריכה · עלילתי · בימוי: ליאור אשכנזי",men:"Editor · Feature · Dir. Lior Ashkenazi",img:"img/poster-zarim.jpg"},
- {he:"ימי הפיק",en:"Pick's Days",mhe:"בימוי שותף, תסריט ועריכה · תיעודי · צביקה פיק",men:"Co-director, writer, editor · Documentary · Zvika Pick",img:"img/f-peak.jpg"},
- {he:"אורנה ואלה",en:"Orna and Ella",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-orna.jpg"},
- {he:"מנאייכ",en:"Manayek",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-manayek.jpg",fit:1},
- {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/poster-he.jpg",imgEn:"img/poster-en.jpg",href:"#screenings"},
- {he:"בית לחם",en:"Bethlehem",mhe:"עריכה · עלילתי · 2013",men:"Editor · Feature · 2013",card:"#3a2418"},
- {he:"מישהו לרוץ איתו",en:"Someone to Run With",mhe:"עריכה · עלילתי · 2006",men:"Editor · Feature · 2006",card:"#16283a"},
- {he:"מיסטר גאגא",en:"Mr. Gaga",mhe:"עריכה · תיעודי",men:"Editor · Documentary",card:"#2b2b2e"},
- {he:"הכל דבש",en:"Hakol Dvash",mhe:"עריכה",men:"Editor",card:"#3a3214"},
- {he:"תמרות עשן",en:"Tamarot Ashan",mhe:"עריכה",men:"Editor",card:"#2a1a2c"}
+ {he:"קורין אלאל – סיבוב פרידה",en:"Korin Allal – Farewell Tour",mhe:"יוצר ועורך · סדרה תיעודית",men:"Creator & editor · Documentary series",img:"img/poster-korin.jpg",yt:"hLbVn_TzDUk"},
+ {he:"One Day in October",en:"One Day in October",mhe:"עריכה · סדרה · בימוי: עודד דוידוב · HBO Max",men:"Editor · Series · Dir. Oded Davidoff · HBO Max",img:"img/poster-odio.jpg",yt:"5dnWHUmlN_I"},
+ {he:"אורנה ואלה",en:"Orna and Ella",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-orna.jpg",yt:"JLOj9D-KsAY"},
+ {he:"ימי הפיק",en:"Pick's Days",mhe:"בימוי שותף, תסריט ועריכה · תיעודי · צביקה פיק",men:"Co-director, writer, editor · Documentary · Zvika Pick",img:"img/poster-peak.jpg",yt:"eQJVBiXTGbQ"},
+ {he:"זרים מושלמים",en:"Perfect Strangers",mhe:"עריכה · עלילתי · בימוי: ליאור אשכנזי",men:"Editor · Feature · Dir. Lior Ashkenazi",img:"img/poster-zarim.jpg",yt:"iR1ye2KCCcE"},
+ {he:"מנאייכ",en:"Manayek",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-manayek.jpg",fit:1,yt:"_wgHBovzbC4"},
+ {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/poster-he.jpg",imgEn:"img/poster-en.jpg",href:"#screenings",mp4:"img/trailer-geshem.mp4"},
+ {he:"מיסטר גאגא",en:"Mr. Gaga",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-gaga.jpg",yt:"F6gd8xpFMsM"},
+ {he:"בית לחם",en:"Bethlehem",mhe:"עריכה · עלילתי · 2013",men:"Editor · Feature · 2013",img:"img/poster-bethlehem.jpg",yt:"hvCEFpZw_N4"},
+ {he:"תמרות עשן",en:"Pillars of Smoke",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-tamarot.jpg"},
+ {he:"הכל דבש",en:"Hakol Dvash",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-dvash.jpg"},
+ {he:"מישהו לרוץ איתו",en:"Someone to Run With",mhe:"עריכה · עלילתי · 2006",men:"Editor · Feature · 2006",img:"img/poster-run.jpg",yt:"E-hG7wLQnaU"}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -207,7 +219,13 @@ const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span
 const ph=bi("סטיל מהסרט","Film still");
 const bg=(r,fb)=>r.img?`background-image:url('${encodeURI(r.img)}')`:`background:radial-gradient(110% 120% at 70% 30%,${fb},#050505 75%)`;
 const im=(src,cls,l)=>`<img${l?` lang="${l}"`:""} class="${cls}" src="${encodeURI(src)}" alt="" loading="lazy">`;
-document.getElementById("feat").innerHTML=feat.map(r=>`<a href="${r.href||"#contact"}"><div class="pf${r.card?" card":""}"${r.card?` style="--c:${r.card}"`:""}>${r.card?`<div class="ct"><span class="cn">${bi(r.he,r.en)}</span><span class="cr">${bi("עריכה: רון עומר","Edited by Ron Omer")}</span></div>`:r.imgEn?im(r.img,"","he")+im(r.imgEn,"","en"):im(r.img,r.fit?"fit":"")}</div><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></a>`).join("");
+document.getElementById("feat").innerHTML=feat.map((r,i)=>`<div class="w"><a href="${r.href||"#contact"}"><div class="pf${r.card?" card":""}"${r.card?` style="--c:${r.card}"`:""}>${r.card?`<div class="ct"><span class="cn">${bi(r.he,r.en)}</span><span class="cr">${bi("עריכה: רון עומר","Edited by Ron Omer")}</span></div>`:r.imgEn?im(r.img,"","he")+im(r.imgEn,"","en"):im(r.img,r.fit?"fit":"")}</div><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></a>${r.yt||r.mp4?`<button class="tr" data-i="${i}">▶ ${bi("טריילר","Trailer")}</button>`:""}</div>`).join("");
+const lb=document.getElementById("lb"),lbi=lb.querySelector(".in");
+const openT=r=>{lbi.innerHTML=r.mp4?`<video src="${r.mp4}" poster="img/trailer-geshem.jpg" controls autoplay playsinline></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${r.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="trailer"></iframe>`;lb.hidden=false};
+const closeT=()=>{lb.hidden=true;lbi.innerHTML=""};
+document.getElementById("feat").addEventListener("click",e=>{const b=e.target.closest(".tr");if(b)openT(feat[b.dataset.i])});
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".x"))closeT()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)closeT()});
 
 const sl=[...document.querySelectorAll("#reel .sl")];let si=0;sl[0].classList.add("on");
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].classList.add("on")},5000);

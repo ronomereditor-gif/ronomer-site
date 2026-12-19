@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>רון עומר | Ron Omer — במאי ועורך סרטים | Film Director & Editor</title>
+<title>רון עומר | Ron Omer — במאי ועורך סרטים | Film Director & Editor</title><link rel="preload" as="image" href="img/hero/h05.jpg">
 <meta name="description" content="רון עומר (Ron Omer) — במאי ועורך סרטים תיעודיים ועלילתיים, זוכה פרסי אופיר ופרסי האקדמיה לטלוויזיה. Israeli documentary director and film editor: Bethlehem, Mr. Gaga, Manayek, Rain in Her Eyes.">
 <link rel="canonical" href="https://ronomer.com/">
 <meta property="og:type" content="profile">
@@ -186,7 +186,7 @@ const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span
 /* hero: curated montage of aesthetic shots (docs + fiction) */
 const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h44",2.4],["h49",2.9],["h45",1.8],["h07",3.4],["h27",5.0],["h01",4.0],["h46",3.7],["h47",2.7],["h16",3.4],["h48",4.0],["h31",3.8]];
 const sl=document.getElementById("slides");
-sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="img/hero/${n}.mp4?v=2026121927"></video></div>`).join("");
+sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="img/hero/${n}.mp4?v=2026121928"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];const V=S.map(s=>s.querySelector("video"));
 const warm=k=>{const v=V[k%HR.length];if(v.preload!=="auto"){v.preload="auto";v.load()}};
 let zz=1;const show=k=>{const prev=hi;hi=k;S[hi].style.zIndex=++zz;S[hi].classList.add("on");
@@ -204,7 +204,8 @@ const go=n=>{const k=(n+HR.length)%HR.length;const v=V[k];v.preload="auto";try{v
 {let started=false;const start=()=>{if(started)return;started=true;go(0)};
  const ok=v=>v.readyState>=4;const chk=()=>{if(ok(V[0])&&ok(V[1]))start()};
  V[0].addEventListener("canplaythrough",chk);V[1].addEventListener("canplaythrough",()=>{chk();warm(2)});
- warm(0);warm(1);chk();setTimeout(start,4000)}
+ V[0].poster="img/hero/h05.jpg";S[0].classList.add("on");S[0].style.zIndex=1;
+ warm(0);warm(1);chk();setTimeout(start,2500)}
 /* grid */
 const g=document.getElementById("grid");
 g.innerHTML=feat.map((r,i)=>`<div class="it" data-cat="${r.cat}" data-i="${i}" tabindex="0">${r.wide?`<img${r.wide.includes("ytimg")?' class="yt"':""} src="${esc(r.wide)}" alt="" loading="lazy">`:`<div class="pc" style="--c:${r.card||"#2a2622"}"><span>${bi(r.he,r.en)}</span></div>`}${(r.loop||r.tl)?`<video class="lp" src="${r.loop||r.tl}" muted loop playsinline preload="none"></video>`:""}${!(r.loop||r.tl)&&(r.hv||r.yt)?`<div class="yp" data-yt="${r.hv||r.yt}" data-st="${r.hs||6}"></div>`:""}${(r.yt||r.mp4)?`<span class="pl">▶ ${bi("טריילר","Trailer")}</span>`:""}<div class="ov"><h3>${bi(r.he,r.en)}</h3><div class="m">${bi(r.mhe,r.men)}${r.aw?`<div class="a">★ ${bi(r.aw[0][0],r.aw[0][1])}</div>`:""}</div></div></div>`).join("");

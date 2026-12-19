@@ -225,12 +225,13 @@ else if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>
 (()=>{const ps=[...document.querySelectorAll("#feat .pf")].filter(p=>p.querySelector(".yp"));if(!ps.length)return;
 let apiReady=false;const q=[];window.onYouTubeIframeAPIReady=()=>{apiReady=true;q.splice(0).forEach(f=>f())};
 const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
-const prep=p=>{if(p._pl||p._prep)return;p._prep=1;const y=p.querySelector(".yp");const make=()=>{const d=document.createElement("div");y.appendChild(d);const id=y.dataset.yt,st=+y.dataset.st;
-p._pl=new YT.Player(d,{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{autoplay:0,mute:1,controls:0,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,loop:1,playlist:id},
-events:{onReady:e=>{e.target.mute();if(p._want)e.target.playVideo()},onStateChange:e=>{if(e.data===1&&p._want){clearTimeout(p._s);p._s=setTimeout(()=>{if(p._want)p.classList.add("ytp")},1300)}if(e.data===0){e.target.seekTo(st);e.target.playVideo()}}}})};apiReady?make():q.push(make)};
-const start=p=>{p._want=1;prep(p);if(p._pl&&p._pl.playVideo)p._pl.playVideo()};
-const stop=p=>{p._want=0;clearTimeout(p._s);p.classList.remove("ytp");if(p._pl&&p._pl.pauseVideo)setTimeout(()=>{if(!p._want)p._pl.pauseVideo()},500)};
-const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){prep(e.target);near.unobserve(e.target)}}),{rootMargin:"600px 0px"});ps.forEach(p=>near.observe(p));
+const show=p=>{if(p._want&&p._warm)p.classList.add("ytp")};
+const prep=p=>{if(p._prep)return;p._prep=1;const y=p.querySelector(".yp");const make=()=>{const d=document.createElement("div");y.appendChild(d);const id=y.dataset.yt,st=+y.dataset.st;
+p._pl=new YT.Player(d,{host:"https://www.youtube-nocookie.com",videoId:id,playerVars:{autoplay:1,mute:1,controls:0,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,loop:1,playlist:id},
+events:{onReady:e=>{e.target.mute();e.target.setPlaybackQuality&&e.target.setPlaybackQuality("small");if(p._vis)e.target.playVideo();else e.target.pauseVideo()},
+onStateChange:e=>{if(e.data===1&&!p._warm){clearTimeout(p._s);p._s=setTimeout(()=>{p._warm=1;show(p)},3500)}if(e.data===0){e.target.seekTo(st);e.target.playVideo()}}}})};apiReady?make():q.push(make)};
+const vis=new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;p._vis=e.isIntersecting;if(e.isIntersecting){prep(p);p._pl&&p._pl.playVideo&&p._pl.playVideo()}else{p._pl&&p._pl.pauseVideo&&p._pl.pauseVideo()}}),{rootMargin:"200px 0px"});ps.forEach(p=>vis.observe(p));
+const start=p=>{p._want=1;show(p)};const stop=p=>{p._want=0;p.classList.remove("ytp")};
 if(matchMedia("(hover:hover)").matches){ps.forEach(p=>{p.addEventListener("mouseenter",()=>start(p));p.addEventListener("mouseleave",()=>stop(p))})}
 else{let cur=null;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(cur&&cur!==e.target)stop(cur);cur=e.target;start(cur)}else if(e.target===cur){stop(cur);cur=null}}),{threshold:.75});ps.forEach(p=>io.observe(p))}})();
 const lb=document.getElementById("lb"),lbi=lb.querySelector(".in");

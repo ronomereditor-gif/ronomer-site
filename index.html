@@ -184,12 +184,19 @@ const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span
 const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h19",2.9],["h07",3.4],["h27",3.7],["h01",4.0],["h06",3.7],["h26",4.5],["h28",2.8],["h16",3.4],["h09",1.6],["h12",5.8],["h29",3.0],["h15",2.2],["h18",1.6]];
 const sl=document.getElementById("slides");
 sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<3?"auto":"none"}" src="img/hero/${n}.mp4"></video></div>`).join("");
-let hi=-1;const S=[...sl.children];
-const go=n=>{const prev=hi;hi=(n+HR.length)%HR.length;const v=S[hi].querySelector("video");v.preload="auto";try{v.currentTime=0}catch(e){}v.play().catch(()=>{});S[hi].classList.add("on");
- if(prev>=0){const pv=S[prev];pv.classList.remove("on");setTimeout(()=>pv.querySelector("video").pause(),700)}
- for(const k of[1,2]){const nx=S[(hi+k)%HR.length].querySelector("video");if(nx.preload!=="auto"){nx.preload="auto";nx.load()}}
+let hi=-1;const S=[...sl.children];const V=S.map(s=>s.querySelector("video"));
+const warm=k=>{const v=V[k%HR.length];if(v.preload!=="auto"){v.preload="auto";v.load()}};
+let zz=1;const show=k=>{const prev=hi;hi=k;S[hi].style.zIndex=++zz;S[hi].classList.add("on");
+ if(prev>=0&&prev!==hi){const pv=S[prev];setTimeout(()=>{pv.classList.remove("on");V[prev].pause()},600)}
+ warm(hi+1);warm(hi+2);
  setTimeout(()=>go(hi+1),Math.max(1200,HR[hi][1]*1000-250))};
-go(0);
+/* switch only when the next clip is actually playing, so there are no black gaps */
+const go=n=>{const k=(n+HR.length)%HR.length;const v=V[k];v.preload="auto";try{v.currentTime=0}catch(e){}
+ let done=false;const fire=()=>{if(done)return;done=true;show(k)};
+ if(v.readyState>=3){v.play().catch(()=>{});fire();return}
+ v.addEventListener("playing",fire,{once:true});v.play().catch(()=>{});
+ setTimeout(()=>{if(!done){ if(v.readyState>=2)fire(); else go(k+1)}},3000)};
+warm(0);warm(1);go(0);
 /* grid */
 const g=document.getElementById("grid");
 g.innerHTML=feat.map((r,i)=>`<div class="it" data-cat="${r.cat}" data-i="${i}" tabindex="0">${r.wide?`<img${r.wide.includes("ytimg")?' class="yt"':""} src="${esc(r.wide)}" alt="" loading="lazy">`:`<div class="pc" style="--c:${r.card||"#2a2622"}"><span>${bi(r.he,r.en)}</span></div>`}${(r.loop||r.tl)?`<video class="lp" src="${r.loop||r.tl}" muted loop playsinline preload="none"></video>`:""}${!(r.loop||r.tl)&&(r.hv||r.yt)?`<div class="yp" data-yt="${r.hv||r.yt}" data-st="${r.hs||6}"></div>`:""}${(r.yt||r.mp4)?`<span class="pl">▶ ${bi("טריילר","Trailer")}</span>`:""}<div class="ov"><h3>${bi(r.he,r.en)}</h3><div class="m">${bi(r.mhe,r.men)}${r.aw?`<div class="a">★ ${bi(r.aw[0][0],r.aw[0][1])}</div>`:""}</div></div></div>`).join("");

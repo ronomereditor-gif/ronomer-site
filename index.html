@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>רון עומר — במאי ועורך</title>
-<meta name="claude:search" content="A dark, work-first bilingual (Hebrew and English) portfolio website for a documentary director and film editor, in the style of minimal filmmaker sites. A showreel frame opens the page, then each film as a full-width still with a small caption, an editing grid, a screenings-and-talk offer, a short bio and contact. Black ground, small clean type, stills from his films throughout.">
+<meta name="claude:search" content="A dark, work-first bilingual (Hebrew and English) portfolio website for a documentary director and film editor, in the style of minimal filmmaker sites. Rotating film posters open the page, then each film as a full-width still with a small caption, an editing grid, a screenings-and-talk offer, a short bio and contact. Black ground, small clean type, stills from his films throughout.">
 <meta name="description" content="רון עומר — במאי ועורך סרטים תיעודיים ועלילתיים. זוכה פרס אופיר ופרסי האקדמיה לטלוויזיה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -52,16 +52,19 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 @keyframes fall{to{transform:translateY(480%)}}
 .hero{height:100vh;min-height:520px;display:flex;align-items:flex-end}
 .hero .frame{position:absolute;inset:0}
-#reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s;filter:brightness(.62)}
-#reel img.on{opacity:1}
-#reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000)}
+#reel .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s;overflow:hidden}
+#reel .sl.on{opacity:1}
+#reel .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px) brightness(.38)}
+#reel .ps{position:absolute;top:50%;inset-inline-end:clamp(20px,8vw,140px);transform:translateY(-50%);height:min(74vh,760px);width:auto;max-width:44vw;object-fit:contain;box-shadow:0 30px 80px #000c}
+#reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000)}
+@media(max-width:720px){#reel .ps{inset-inline-end:auto;left:50%;right:auto;top:44%;transform:translate(-50%,-50%);height:58vh;max-width:78vw}}
 .hero .cap{position:relative;z-index:2;padding-bottom:clamp(36px,8vh,80px);width:100%}
 .hero h1{font-size:clamp(15px,1.6vw,18px);font-weight:400;color:#d8d4cc}
 .hero p{font-size:clamp(30px,5vw,58px);font-weight:300;line-height:1.1;max-width:15ch;margin:10px 0 0}
 .hero .play{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;text-decoration:none;border-bottom:1px solid #fff6;padding-bottom:4px}
 </style>
 <header class="hero" id="top">
-  <div class="frame" id="reel"><img src="img/h1.jpg" alt=""><img src="img/h2.jpg" alt=""><img src="img/h3.jpg" alt=""><img src="img/h4.jpg" alt=""></div>
+  <div class="frame" id="reel"><div class="sl"><img class="bg" src="img/poster-korin.jpg" alt=""><img class="ps" src="img/poster-korin.jpg" alt="קורין אלאל – סיבוב פרידה"></div><div class="sl"><img class="bg" src="img/poster-orna.jpg" alt=""><img class="ps" src="img/poster-orna.jpg" alt="אורנה ואלה"></div><div class="sl"><img class="bg" src="img/poster-he.jpg" alt=""><img class="ps" src="img/poster-he.jpg" alt="גשם בעיניים"></div></div>
   <div class="wrap cap">
     <h1><span lang="he">רון עומר · במאי ועורך</span><span lang="en">Ron Omer · Director &amp; Editor</span></h1>
     <a class="play" href="#work"><span lang="he">לעבודות ↓</span><span lang="en">See the work ↓</span></a>
@@ -217,7 +220,7 @@ const bg=(r,fb)=>r.img?`background-image:url('${encodeURI(r.img)}')`:`background
 document.getElementById("feat").innerHTML=feat.map((r,i)=>`<a href="#screenings"><div class="frame${r.img?" has-img":""}" style="${bg(r,r.g)}">${r.rain?`<div class="rain" id="fxf${i}" aria-hidden="true"></div>`:""}<span class="ph">${ph}</span><div class="t"><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></div></div></a>`).join("");
 document.querySelectorAll("#feat a").forEach((a,i)=>{if(i)a.href="#contact"});
 document.getElementById("ed").innerHTML=ed.map(r=>`<div><h3>${bi(r.he,r.en)}</h3><div class="m">${bi(r.mhe,r.men)}</div></div>`).join("");
-const sl=[...document.querySelectorAll("#reel img")];let si=0;sl[0].classList.add("on");
+const sl=[...document.querySelectorAll("#reel .sl")];let si=0;sl[0].classList.add("on");
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].classList.add("on")},5000);
 
 const root=document.documentElement;

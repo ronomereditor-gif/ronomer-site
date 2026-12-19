@@ -95,12 +95,12 @@ nav a[aria-current]{opacity:1;border-bottom:1px solid currentColor}
   <div class="frame" id="poster"><img lang="he" src="img/poster-he.jpg" alt="פוסטר הסרט גשם בעיניים"><img lang="en" src="img/poster-en.jpg" alt="Rain in Her Eyes poster"></div>
   <div>
         <h2><span lang="he">גשם בעיניים</span><span lang="en">Rain in Her Eyes</span></h2>
-    <p lang="he">סרט על הסופרת דבורה עומר, אמו של הבמאי. 1943, קיבוץ מעוז חיים: ילדה בת 11 מתייתמת, והאירוע הזה מעצב את כל מה שתכתוב. פרס אופיר לסרט התיעודי ופרס סרט הביכורים בדוקאביב, 2020. 60 דקות.</p>
-    <p lang="en">A film about writer Devorah Omer, the director's mother. Kibbutz Ma'oz Haim, 1943: an 11-year-old girl is orphaned, and that event shapes everything she will write. Ophir Award for Best Documentary and Best Debut at Docaviv, 2020. 60 min, English subtitles.</p>
+    <p lang="he">סרט על הסופרת דבורה עומר, אמו של הבמאי.<br>1943, קיבוץ מעוז חיים: ילדה בת 11 מתייתמת, והאירוע הזה מעצב את כל מה שתכתוב. פרס אופיר לסרט התיעודי ופרס סרט הביכורים בדוקאביב, 2020. 60 דקות.</p>
+    <p lang="en">A film about writer Devorah Omer, the director's mother.<br>Kibbutz Ma'oz Haim, 1943: an 11-year-old girl is orphaned, and that event shapes everything she will write. Ophir Award for Best Documentary and Best Debut at Docaviv, 2020. 60 min, English subtitles.</p>
     <div class="opt">
       <h3><span lang="he">הקרנה + שיחה עם הקהל</span><span lang="en">Screening + conversation with the audience</span></h3>
-      <p lang="he">הסרט ואחריו 40-60 דקות של שיחה עם הבמאי, לפי מעורבות הקהל.</p>
-      <p lang="en">The film followed by a 40-60 minute conversation with the director.</p>
+      <p lang="he">הסרט ולאחריו שיחה עם הבמאי.</p>
+      <p lang="en">The film followed by a conversation with the director.</p>
     </div>
   </div>
 </div></section>
@@ -111,19 +111,20 @@ nav a[aria-current]{opacity:1;border-bottom:1px solid currentColor}
     <p lang="he">איך מספרים את סיפורם של גיבורי התרבות שלנו - קורין אלאל, צביקה פיק, נעמי שמר ודבורה עומר.</p>
     <p lang="en">How we tell the stories of our cultural heroes - Korin Allal, Zvika Pick, Naomi Shemer and Devorah Omer.</p>
   </div>
-  <div class="fan" aria-hidden="true">
-    <img src="img/poster-he.jpg" alt="" style="--r:-18deg;--x:-46%">
-    <img src="img/poster-peak.jpg" alt="" style="--r:-6deg;--x:-16%">
-    <img src="img/poster-korin.jpg" alt="" style="--r:6deg;--x:16%">
-    <img src="img/poster-naomi.jpg" alt="" style="--r:18deg;--x:46%">
+  <div class="blend" aria-hidden="true" dir="ltr">
+    <img src="img/poster-he.jpg" alt="">
+    <img src="img/lect-peak.jpg" alt="">
+    <img src="img/poster-korin.jpg" alt="">
+    <img src="img/poster-naomi.jpg" alt="">
   </div>
 </div></section>
 <style>.lect{border-top:1px solid var(--line);overflow:hidden}.lect h2{font-size:clamp(28px,4vw,44px);font-weight:300;margin-bottom:16px}.lect p{color:#d6d2cb;max-width:52ch;margin:0 0 14px}
 .lsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.fan{position:relative;height:clamp(300px,34vw,460px)}
-.fan img{position:absolute;left:50%;bottom:6%;width:clamp(120px,15vw,210px);aspect-ratio:5/7;object-fit:cover;transform-origin:50% 120%;transform:translateX(calc(-50% + var(--x))) rotate(var(--r));box-shadow:0 18px 40px #000c;border-radius:3px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.fan:hover img{transform:translateX(calc(-50% + var(--x) * 1.25)) rotate(calc(var(--r) * 1.25))}
-@media(max-width:820px){.lsplit{grid-template-columns:minmax(0,1fr)}.fan{order:-1;height:clamp(260px,70vw,360px)}.fan img{width:clamp(110px,30vw,170px)}}</style>
+.blend{position:relative;width:100%;max-width:640px;aspect-ratio:640/400;justify-self:center}
+.blend img{position:absolute;top:0;height:100%;width:34.4%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.1);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
+.blend img:nth-child(1){left:0}.blend img:nth-child(2){left:21.9%}.blend img:nth-child(3){left:43.75%}.blend img:nth-child(4){left:65.6%}
+.blend::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 60%,#000)}
+@media(max-width:820px){.lsplit{grid-template-columns:minmax(0,1fr)}.blend{order:-1}}</style>
 
 
 <style>

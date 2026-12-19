@@ -27,7 +27,7 @@ nav.mn a:hover,nav.mn button:hover{opacity:1}
 @media(max-width:720px){nav.mn{gap:16px;font-size:13px}}
 /* hero */
 .hero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#000}
-.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s}
 .hero .sl.on{opacity:1}
 .hero video,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0%,#0004 45%,#0000 70%),linear-gradient(#0000 60%,#000c);pointer-events:none}
@@ -115,10 +115,7 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 <section class="hero" id="top">
   <div id="slides"></div>
   <div class="cap"><h1><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></h1><div class="tg"><span lang="he">עורך ובמאי</span><span lang="en">Editor &amp; Director</span></div></div>
-  <div class="nw"><span class="wt" id="wt"></span><div class="rl" id="rl"></div></div>
-  <button class="ar prv" aria-label="הקודם">‹</button><button class="ar nxt" aria-label="הבא">›</button>
   <div class="bt"><a href="#work"><span lang="he">עבודות</span><span lang="en">Work</span></a><a href="about.html"><span lang="he">אודות</span><span lang="en">Bio</span></a><a href="https://www.imdb.com/name/nm0648392" target="_blank" rel="noopener">IMDb</a></div>
-  <div class="dots" id="dots"></div>
 </section>
 
 <div class="wrap">
@@ -171,13 +168,17 @@ const FULL={"One Day in October":"od","אורנה ואלה":"orna","בתולים
 const feat=feat0.map(r=>{const o={...r};if(TL[o.he])o.tl=`img/tr/tr-${TL[o.he]}.mp4`;if(FULL[o.he])o.mp4=`img/tr/full-${FULL[o.he]}.mp4`;if(!o.yt&&EXTRA[o.he])o.yt=EXTRA[o.he];o.wide=WIDE[o.he]?`img/wide/${WIDE[o.he]}.jpg`:(YTH[o.he]?`https://i.ytimg.com/vi/${YTH[o.he]}/hqdefault.jpg`:null);return o});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
-/* hero */
-const HS=feat.filter(r=>r.loop);const sl=document.getElementById("slides"),dots=document.getElementById("dots");
-sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted loop playsinline preload="${i?"none":"auto"}" poster="${r.wide}" src="${r.loop}"></video></div>`).join("");
-dots.innerHTML=HS.map(()=>"<i></i>").join("");
-let hi=-1,ht;const S=[...sl.children],D=[...dots.children],wt=document.getElementById("wt"),rl=document.getElementById("rl");
-const go=n=>{if(hi>=0){S[hi].classList.remove("on");D[hi].classList.remove("on");setTimeout((v=>()=>v.pause())(S[hi].querySelector("video")),1400)}hi=(n+HS.length)%HS.length;const v=S[hi].querySelector("video");v.preload="auto";v.currentTime=0;v.play().catch(()=>{});S[hi].classList.add("on");D[hi].classList.add("on");wt.style.opacity=rl.style.opacity=0;setTimeout(()=>{wt.innerHTML=bi(HS[hi].he,HS[hi].en);rl.innerHTML=bi(HS[hi].mhe,HS[hi].men);wt.style.opacity=rl.style.opacity=1},500);clearTimeout(ht);ht=setTimeout(()=>go(hi+1),9000)};
-document.querySelector(".hero .nxt").onclick=()=>go(hi+1);document.querySelector(".hero .prv").onclick=()=>go(hi-1);go(0);
+/* hero: montage of shots from docs + fiction */
+const ORDER=["נעמי שמר: בין דשא לאבן","One Day in October","קורין אלאל – סיבוב פרידה","בית לחם","ימי הפיק","זרים מושלמים","גשם בעיניים","בתולים","מיסטר גאגא","שמיים אדומים","אורנה ואלה","Dead Women Walking","מי יאהב אותי עכשיו?","אייכמן – ההקלטות האבודות"];
+const HS=ORDER.map(n=>feat.find(r=>r.he===n)).filter(r=>r&&(r.loop||r.tl));const sl=document.getElementById("slides");
+sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="${r.loop||r.tl}"></video></div>`).join("");
+let hi=-1;const S=[...sl.children];
+const go=n=>{const prev=hi;hi=(n+HS.length)%HS.length;const v=S[hi].querySelector("video");v.preload="auto";
+ const dur=v.duration||10;try{v.currentTime=Math.max(0,Math.random()*Math.max(0,dur-5))}catch(e){}v.play().catch(()=>{});S[hi].classList.add("on");
+ if(prev>=0){const pv=S[prev];pv.classList.remove("on");setTimeout(()=>pv.querySelector("video").pause(),1200)}
+ const nx=S[(hi+1)%HS.length].querySelector("video");if(nx.preload!=="auto"){nx.preload="auto";nx.load()}
+ setTimeout(()=>go(hi+1),3800)};
+go(0);
 /* grid */
 const g=document.getElementById("grid");
 g.innerHTML=feat.map((r,i)=>`<div class="it" data-cat="${r.cat}" data-i="${i}" tabindex="0">${r.wide?`<img${r.wide.includes("ytimg")?' class="yt"':""} src="${esc(r.wide)}" alt="" loading="lazy">`:`<div class="pc" style="--c:${r.card||"#2a2622"}"><span>${bi(r.he,r.en)}</span></div>`}${(r.loop||r.tl)?`<video class="lp" src="${r.loop||r.tl}" muted loop playsinline preload="none"></video>`:""}${!(r.loop||r.tl)&&(r.hv||r.yt)?`<div class="yp" data-yt="${r.hv||r.yt}" data-st="${r.hs||6}"></div>`:""}${(r.yt||r.mp4)?`<span class="pl">▶ ${bi("טריילר","Trailer")}</span>`:""}<div class="ov"><h3>${bi(r.he,r.en)}</h3><div class="m">${bi(r.mhe,r.men)}${r.aw?`<div class="a">★ ${bi(r.aw[0][0],r.aw[0][1])}</div>`:""}</div></div></div>`).join("");

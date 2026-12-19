@@ -169,7 +169,7 @@ const feat=feat0.map(r=>{const o={...r};if(TL[o.he])o.tl=`img/tr/tr-${TL[o.he]}.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 /* hero: montage of shots from docs + fiction */
-const ORDER=["נעמי שמר: בין דשא לאבן","One Day in October","קורין אלאל – סיבוב פרידה","בית לחם","ימי הפיק","זרים מושלמים","גשם בעיניים","בתולים","מיסטר גאגא","שמיים אדומים","אורנה ואלה","Dead Women Walking","מי יאהב אותי עכשיו?","אייכמן – ההקלטות האבודות"];
+const ORDER=["נעמי שמר: בין דשא לאבן","One Day in October","קורין אלאל – סיבוב פרידה","בית לחם","ימי הפיק","זרים מושלמים","גשם בעיניים","מישהו לרוץ איתו","בתולים","מיסטר גאגא","שמיים אדומים","אורנה ואלה","Dead Women Walking","מי יאהב אותי עכשיו?","תמרות עשן","אייכמן – ההקלטות האבודות"];
 const HS=ORDER.map(n=>feat.find(r=>r.he===n)).filter(r=>r&&(r.loop||r.tl));const sl=document.getElementById("slides");
 sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="${r.loop||r.tl}"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];

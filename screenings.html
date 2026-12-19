@@ -2,12 +2,13 @@
 <html lang="he" dir="rtl" data-l="he">
 <head>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הקרנות והרצאות — רון עומר</title>
 <meta name="claude:search" content="A dark, work-first bilingual (Hebrew and English) portfolio website for a documentary director and film editor, in the style of minimal filmmaker sites. Rotating film stills open the page, then a grid of film posters, then each film as a full-width still with a small caption, an editing grid, a screenings-and-talk offer, a short bio and contact. Black ground, small clean type, stills from his films throughout.">
 <meta name="description" content="רון עומר — במאי ועורך סרטים תיעודיים ועלילתיים. זוכה פרס אופיר ופרסי האקדמיה לטלוויזיה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#f2efe9;--mute:#8d8983;--line:#1f1f21;--acc:#e0463a}
 *{box-sizing:border-box;min-width:0}
@@ -25,25 +26,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 
 
 
-<style>
-nav{position:fixed;top:0;inset-inline:0;z-index:9;background:linear-gradient(#000c,#0000)}
-nav .wrap{display:flex;align-items:center;gap:26px;height:64px;font-size:14px}
-nav .me{font-weight:500;font-size:15px;text-decoration:none;margin-inline-end:auto}
-nav .links{display:flex;gap:22px}
-nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
-#lang{background:none;border:0;color:var(--ink);font:400 14px Heebo,sans-serif;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:720px){nav .links{display:none}}
-</style>
-<nav><div class="wrap">
-  <a class="me" href="index.html"><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></a>
-  <div class="links">
-    <a href="index.html#work"><span lang="he">עבודות</span><span lang="en">Work</span></a>
-    <a href="screenings.html" aria-current="page"><span lang="he">הקרנות והרצאות</span><span lang="en">Screenings</span></a>
-    <a href="index.html#about"><span lang="he">אודות</span><span lang="en">About</span></a>
-    <a href="#contact"><span lang="he">צור קשר</span><span lang="en">Contact</span></a>
-  </div>
-  <button id="lang" type="button"><span lang="he">English</span><span lang="en">עברית</span></button>
-</div></nav>
+<style>body{font-family:Heebo,system-ui,sans-serif}
+header.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:flex-end;align-items:center;padding:clamp(18px,2.6vw,34px) clamp(18px,3.2vw,52px);pointer-events:none}
+header.top>*{pointer-events:auto}
+header.top{transition:background .3s,padding .3s}header.top.sc{background:#000e;backdrop-filter:blur(8px);padding-top:14px;padding-bottom:14px}
+.logo{font-weight:900;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1}
+.logo i{font-style:normal;color:#e0463a}
+nav.mn{display:flex;gap:clamp(14px,2vw,30px);font-weight:600;font-size:14px}
+nav.mn a,nav.mn button{opacity:.85;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+nav.mn a:hover,nav.mn button:hover{opacity:1}
+@media(max-width:720px){nav.mn{gap:16px;font-size:13px}}
+nav.mn a{text-decoration:none}nav.mn a[aria-current]{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}</style>
+<header class="top">
+  <nav class="mn"><a class="hm" href="index.html#work"><span lang="he">עבודות</span><span lang="en">Work</span></a><a class="hm" href="screenings.html" aria-current="page"><span lang="he">הקרנות</span><span lang="en">Screenings</span></a><a class="hm" href="index.html#about"><span lang="he">אודות</span><span lang="en">About</span></a><a href="#contact"><span lang="he">צור קשר</span><span lang="en">Contact</span></a><button id="lang"><span lang="he">EN</span><span lang="en">עב</span></button></nav>
+</header>
 <style>
 .ph{padding:clamp(130px,16vw,200px) 0 0}
 .ph h1{font-size:clamp(36px,6vw,72px);font-weight:300;letter-spacing:-.01em}
@@ -99,7 +95,7 @@ nav a[aria-current]{opacity:1;border-bottom:1px solid currentColor}
 footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 </style>
 <section class="block" id="contact"><div class="wrap">
-  <h2><span lang="he">לעבודה משותפת, להקרנה או להרצאה — דברו איתי</span><span lang="en">For collaborations, screenings or talks — get in touch</span></h2>
+  <h2><span lang="he">להקרנות והרצאות — צרו קשר</span><span lang="en">Screenings &amp; talks — get in touch</span></h2>
   <div class="cl">
     <a href="mailto:ron@ronomer.com">ron@ronomer.com</a>
     <a href="tel:+972544584733">054-458-4733</a>
@@ -118,5 +114,6 @@ document.getElementById("lang").addEventListener("click",()=>{const l=root.datas
 
 }
 </script>
+<script>addEventListener("scroll",()=>document.querySelector("header.top").classList.toggle("sc",scrollY>60),{passive:true})</script>
 </body>
 </html>

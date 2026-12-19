@@ -111,7 +111,7 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 .feat .pf .lp{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .5s;pointer-events:none}
 .feat .pf.playing .lp{opacity:1}
 .feat .pf .yp{position:absolute;inset:0;background:#000;display:flex;align-items:center;opacity:0;transition:opacity .6s;pointer-events:none}
-.feat .pf .yp iframe{width:100%;aspect-ratio:16/9;border:0;transform:scale(1.02)}
+.feat .pf .yp{overflow:hidden}.feat .pf .yp iframe{width:100%;aspect-ratio:16/9;border:0;transform:scale(1.32);pointer-events:none}
 .feat .pf.ytp .yp{opacity:1}
 .feat h2{font-size:clamp(18px,1.8vw,22px);font-weight:400;margin-top:14px}
 .feat .m{font-size:14px;color:var(--mute);margin-top:4px}
@@ -223,7 +223,7 @@ if(matchMedia("(hover:hover)").matches){pfs.forEach(p=>{p.addEventListener("mous
 else if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on(e.target):off(e.target)),{threshold:.8});pfs.forEach(p=>io.observe(p))}})();
 
 (()=>{if(!matchMedia("(hover:hover)").matches)return;document.querySelectorAll("#feat .pf").forEach(p=>{const y=p.querySelector(".yp");if(!y)return;let t;
-p.addEventListener("mouseenter",()=>{t=setTimeout(()=>{const id=y.dataset.yt;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&start=${y.dataset.st}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title=""></iframe>`;setTimeout(()=>p.classList.add("ytp"),900)},250)});
+p.addEventListener("mouseenter",()=>{t=setTimeout(()=>{const id=y.dataset.yt;y.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&start=${y.dataset.st}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" title=""></iframe>`;setTimeout(()=>{if(y.innerHTML)p.classList.add("ytp")},3200)},250)});
 p.addEventListener("mouseleave",()=>{clearTimeout(t);p.classList.remove("ytp");setTimeout(()=>{if(!p.classList.contains("ytp"))y.innerHTML=""},600)})})})();
 const lb=document.getElementById("lb"),lbi=lb.querySelector(".in");
 const openT=r=>{lbi.innerHTML=r.mp4?`<video src="${r.mp4}" poster="img/f-geshem.jpg" controls autoplay playsinline></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${r.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="trailer"></iframe>`;lb.hidden=false};

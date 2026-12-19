@@ -128,7 +128,7 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 
 <section class="hero" id="top">
   <div id="slides"></div>
-  <div class="cap"><h1><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></h1><div class="tg"><span lang="he">עורך ובמאי</span><span lang="en">Editor &amp; Director</span></div></div>
+  <div class="cap"><h1><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></h1><div class="tg"><span lang="he">עורך סרטים<br>יוצר דוקומנטרי</span><span lang="en">Film Editor<br>Documentary Filmmaker</span></div></div>
   <div class="bt"><a href="#work"><span lang="he">עבודות</span><span lang="en">Work</span></a><a href="about.html"><span lang="he">אודות</span><span lang="en">Bio</span></a><a href="https://www.imdb.com/name/nm0648392" target="_blank" rel="noopener">IMDb</a></div>
 </section>
 
@@ -183,7 +183,7 @@ const feat=feat0.map(r=>{const o={...r};if(TL[o.he])o.tl=`img/tr/tr-${TL[o.he]}.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 /* hero: curated montage of aesthetic shots (docs + fiction) */
-const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h09",1.6],["h19",2.9],["h34",3.0],["h07",3.4],["h27",5.0],["h01",4.0],["h06",3.7],["h28",4.7],["h16",3.4],["h33",7.0],["h31",3.8]];
+const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h35",3.4],["h19",2.9],["h34",3.0],["h07",3.4],["h27",5.0],["h01",4.0],["h06",3.7],["h28",4.7],["h16",3.4],["h33",7.0],["h31",3.8]];
 const sl=document.getElementById("slides");
 sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<3?"auto":"none"}" src="img/hero/${n}.mp4?v=2026121921"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];const V=S.map(s=>s.querySelector("video"));

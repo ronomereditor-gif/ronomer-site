@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>רון עומר — במאי ועורך</title>
-<meta name="claude:search" content="A dark, work-first bilingual (Hebrew and English) portfolio website for a documentary director and film editor, in the style of minimal filmmaker sites. Rotating film posters open the page, then each film as a full-width still with a small caption, an editing grid, a screenings-and-talk offer, a short bio and contact. Black ground, small clean type, stills from his films throughout.">
+<meta name="claude:search" content="A dark, work-first bilingual (Hebrew and English) portfolio website for a documentary director and film editor, in the style of minimal filmmaker sites. Rotating film stills open the page, then a grid of film posters, then each film as a full-width still with a small caption, an editing grid, a screenings-and-talk offer, a short bio and contact. Black ground, small clean type, stills from his films throughout.">
 <meta name="description" content="רון עומר — במאי ועורך סרטים תיעודיים ועלילתיים. זוכה פרס אופיר ופרסי האקדמיה לטלוויזיה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -59,6 +59,7 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 #reel .wide .bg{inset:0;width:100%;height:100%;filter:brightness(.75)}
 #reel .wide .ps{display:none}
 @media(max-width:720px){#reel .wide .bg{inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(36px) brightness(.38)}#reel .wide .ps{display:block;height:auto;width:94vw;max-width:94vw}}
+#reel .st{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
 #reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000)}
 @media(max-width:720px){#reel .ps{inset-inline-end:auto;left:50%;right:auto;top:44%;transform:translate(-50%,-50%);height:58vh;max-width:78vw}}
 .hero .cap{position:relative;z-index:2;padding-bottom:clamp(36px,8vh,80px);width:100%}
@@ -67,7 +68,7 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 .hero .play{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;text-decoration:none;border-bottom:1px solid #fff6;padding-bottom:4px}
 </style>
 <header class="hero" id="top">
-  <div class="frame" id="reel"><div class="sl"><img class="bg" src="img/poster-korin.jpg" alt=""><img class="ps" src="img/poster-korin.jpg" alt="קורין אלאל – סיבוב פרידה"></div><div class="sl"><img class="bg" src="img/poster-odio.jpg" alt=""><img class="ps" src="img/poster-odio.jpg" alt="One Day in October"></div><div class="sl"><img class="bg" src="img/poster-naomi.jpg" alt=""><img class="ps" src="img/poster-naomi.jpg" alt="נעמי שמר: בין דשא לאבן"></div><div class="sl"><img class="bg" src="img/poster-zarim.jpg" alt=""><img class="ps" src="img/poster-zarim.jpg" alt="זרים מושלמים"></div><div class="sl wide"><img class="bg" src="img/poster-manayek.jpg" alt=""><img class="ps" src="img/poster-manayek.jpg" alt="מנאייכ"></div><div class="sl"><img class="bg" src="img/poster-orna.jpg" alt=""><img class="ps" src="img/poster-orna.jpg" alt="אורנה ואלה"></div><div class="sl"><img class="bg" src="img/poster-he.jpg" alt=""><img class="ps" src="img/poster-he.jpg" alt="גשם בעיניים"></div></div>
+  <div class="frame" id="reel"><div class="sl"><img class="st" src="img/f-naomi.jpg" alt="נעמי שמר: בין דשא לאבן"></div><div class="sl"><img class="st" src="img/f-peak.jpg" alt="ימי הפיק"></div><div class="sl"><img class="st" src="img/f-korin.jpg" alt="קורין אלאל – סיבוב פרידה"></div><div class="sl"><img class="st" src="img/f-geshem.jpg" alt="גשם בעיניים"></div></div>
   <div class="wrap cap">
     <h1><span lang="he">רון עומר · במאי ועורך</span><span lang="en">Ron Omer · Director &amp; Editor</span></h1>
     <a class="play" href="#work"><span lang="he">לעבודות ↓</span><span lang="en">See the work ↓</span></a>
@@ -76,19 +77,18 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 
 <style>
 #work{padding:clamp(8px,1vw,14px) 0}
-.feat{display:grid;gap:clamp(8px,1vw,14px)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:36px 20px;padding:clamp(48px,7vw,90px) 0 0}
 .feat a{display:block;text-decoration:none}
-.feat .frame{aspect-ratio:2.39/1;width:100%}
-@media(max-width:700px){.feat .frame{aspect-ratio:4/3}}
-.feat .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000c)}
-.feat .t{position:absolute;inset-inline-start:clamp(16px,3vw,40px);bottom:clamp(14px,2.5vw,30px);z-index:2}
-.feat h2{font-size:clamp(22px,3vw,34px);font-weight:400}
-.feat .m{font-size:14px;color:#d0ccc5;margin-top:4px}
-.feat .frame{transition:filter .4s}.feat a:hover .frame{filter:brightness(1.15)}
+.feat .pf{aspect-ratio:2/3;background:#111;overflow:hidden;box-shadow:0 14px 40px #0009}
+.feat .pf img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.feat .pf img.fit{object-fit:contain}
+.feat a:hover .pf img{transform:scale(1.03)}
+.feat h2{font-size:clamp(18px,1.8vw,22px);font-weight:400;margin-top:14px}
+.feat .m{font-size:14px;color:var(--mute);margin-top:4px}
 </style>
-<section id="work">
+<section id="work"><div class="wrap">
   <div class="feat" id="feat"></div>
-</section>
+</div></section>
 
 <style>
 .block{padding:clamp(64px,9vw,120px) 0}
@@ -188,19 +188,19 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 {
 /* כדי להוסיף סטיל: לשים קובץ ליד index.html ולכתוב את שמו בשדה img */
 const feat=[
- {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/f-geshem.jpg"},
- {he:"קורין אלאל – סיבוב פרידה",en:"Korin Allal – Farewell Tour",mhe:"יוצר ועורך · סדרה תיעודית",men:"Creator & editor · Documentary series",img:"img/f-korin.jpg"},
- {he:"נעמי שמר: בין דשא לאבן",en:"Naomi Shemer: Between Grass and Stone",mhe:"בימוי, תסריט ועריכה · תיעודי",men:"Director, writer, editor · Documentary",img:"img/f-naomi.jpg"},
- {he:"ימי הפיק",en:"Pick's Days",mhe:"בימוי שותף, תסריט ועריכה · תיעודי · צביקה פיק",men:"Co-director, writer, editor · Documentary · Zvika Pick",img:"img/f-peak.jpg"}
+ {he:"קורין אלאל – סיבוב פרידה",en:"Korin Allal – Farewell Tour",mhe:"יוצר ועורך · סדרה תיעודית",men:"Creator & editor · Documentary series",img:"img/poster-korin.jpg"},
+ {he:"נעמי שמר: בין דשא לאבן",en:"Naomi Shemer: Between Grass and Stone",mhe:"בימוי, תסריט ועריכה · תיעודי",men:"Director, writer, editor · Documentary",img:"img/poster-naomi.jpg"},
+ {he:"One Day in October",en:"One Day in October",mhe:"עריכה · סדרה · בימוי: עודד דוידוב · HBO Max",men:"Editor · Series · Dir. Oded Davidoff · HBO Max",img:"img/poster-odio.jpg"},
+ {he:"זרים מושלמים",en:"Perfect Strangers",mhe:"עריכה · עלילתי · בימוי: ליאור אשכנזי",men:"Editor · Feature · Dir. Lior Ashkenazi",img:"img/poster-zarim.jpg"},
+ {he:"ימי הפיק",en:"Pick's Days",mhe:"בימוי שותף, תסריט ועריכה · תיעודי · צביקה פיק",men:"Co-director, writer, editor · Documentary · Zvika Pick",img:"img/f-peak.jpg"},
+ {he:"אורנה ואלה",en:"Orna and Ella",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-orna.jpg"},
+ {he:"מנאייכ",en:"Manayek",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-manayek.jpg",fit:1},
+ {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/poster-he.jpg",imgEn:"img/poster-en.jpg",href:"#screenings"}
 ];
 const ed=[
- {he:"זרים מושלמים",en:"Perfect Strangers",mhe:"עריכה · עלילתי · בימוי: ליאור אשכנזי",men:"Editor · Feature · Dir. Lior Ashkenazi"},
- {he:"One Day in October",en:"One Day in October",mhe:"עריכה · סדרה · בימוי: עודד דוידוב · HBO Max",men:"Editor · Series · Dir. Oded Davidoff · HBO Max"},
- {he:"אורנה ואלה",en:"Orna and Ella",mhe:"עריכה · תיעודי",men:"Editor · Documentary"},
  {he:"בית לחם",en:"Bethlehem",mhe:"עריכה · עלילתי · 2013",men:"Editor · Feature · 2013"},
  {he:"מישהו לרוץ איתו",en:"Someone to Run With",mhe:"עריכה · עלילתי · 2006",men:"Editor · Feature · 2006"},
  {he:"מיסטר גאגא",en:"Mr. Gaga",mhe:"עריכה · תיעודי",men:"Editor · Documentary"},
- {he:"מנאייכ",en:"Manayek",mhe:"עריכה · סדרה",men:"Editor · Series"},
  {he:"הכל דבש",en:"Hakol Dvash",mhe:"עריכה",men:"Editor"},
  {he:"תמרות עשן",en:"Tamarot Ashan",mhe:"עריכה",men:"Editor"}
 ];
@@ -208,8 +208,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 const ph=bi("סטיל מהסרט","Film still");
 const bg=(r,fb)=>r.img?`background-image:url('${encodeURI(r.img)}')`:`background:radial-gradient(110% 120% at 70% 30%,${fb},#050505 75%)`;
-document.getElementById("feat").innerHTML=feat.map((r,i)=>`<a href="#screenings"><div class="frame${r.img?" has-img":""}" style="${bg(r,r.g)}">${r.rain?`<div class="rain" id="fxf${i}" aria-hidden="true"></div>`:""}<span class="ph">${ph}</span><div class="t"><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></div></div></a>`).join("");
-document.querySelectorAll("#feat a").forEach((a,i)=>{if(i)a.href="#contact"});
+const im=(src,cls,l)=>`<img${l?` lang="${l}"`:""} class="${cls}" src="${encodeURI(src)}" alt="" loading="lazy">`;
+document.getElementById("feat").innerHTML=feat.map(r=>`<a href="${r.href||"#contact"}"><div class="pf">${r.imgEn?im(r.img,"","he")+im(r.imgEn,"","en"):im(r.img,r.fit?"fit":"")}</div><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></a>`).join("");
 document.getElementById("ed").innerHTML=ed.map(r=>`<div><h3>${bi(r.he,r.en)}</h3><div class="m">${bi(r.mhe,r.men)}</div></div>`).join("");
 const sl=[...document.querySelectorAll("#reel .sl")];let si=0;sl[0].classList.add("on");
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].classList.add("on")},5000);
@@ -221,7 +221,7 @@ setL(saved||(location.hash==="#en"?"en":"he"));
 document.getElementById("lang").addEventListener("click",()=>{const l=root.dataset.l==="he"?"en":"he";setL(l);try{localStorage.setItem("ro-lang",l)}catch(e){}});
 
 const fill=(id,n)=>{const el=document.getElementById(id);if(!el)return;el.innerHTML=Array.from({length:n},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(1.2+Math.random()*1.6).toFixed(2)}s;animation-delay:-${(Math.random()*3).toFixed(2)}s;opacity:${(.3+Math.random()*.7).toFixed(2)}"></i>`).join("")};
-fill("fxf0",22);
+
 }
 </script>
 </body>

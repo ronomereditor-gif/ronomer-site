@@ -186,18 +186,26 @@ const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span
 /* hero: curated montage of aesthetic shots (docs + fiction) */
 const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h44",2.4],["h49",2.9],["h45",1.8],["h07",3.4],["h27",5.0],["h01",4.0],["h46",3.7],["h47",2.7],["h16",3.4],["h48",4.0],["h31",3.8]];
 const sl=document.getElementById("slides");
-sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<3?"auto":"none"}" src="img/hero/${n}.mp4?v=2026121922"></video></div>`).join("");
+sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<3?"auto":"none"}" src="img/hero/${n}.mp4?v=2026121923"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];const V=S.map(s=>s.querySelector("video"));
-const warm=k=>{const v=V[k%HR.length];if(v.preload!=="auto"){v.preload="auto";v.load()}};
-let zz=1;const show=k=>{const prev=hi;hi=k;S[hi].style.zIndex=++zz;S[hi].classList.add("on");
- if(prev>=0&&prev!==hi){const pv=S[prev];setTimeout(()=>{pv.classList.remove("on");V[prev].pause()},80)}
+/* prime = load + decode first frame, so the next clip starts instantly */
+const primed=new Set();let want=-1;
+const warm=k=>{k=(k+HR.length)%HR.length;const v=V[k];if(v.preload!=="auto"){v.preload="auto";v.load()}
+ if(primed.has(k))return;primed.add(k);
+ const p=()=>{if(hi===k||want===k)return;v.play().then(()=>{if(hi!==k&&want!==k){v.pause();try{v.currentTime=0}catch(e){}}}).catch(()=>{})};
+ if(v.readyState>=3)p();else v.addEventListener("canplaythrough",p,{once:true})};
+let zz=1,watch=0;
+const show=k=>{const prev=hi;hi=k;S[hi].style.zIndex=++zz;S[hi].classList.add("on");
+ if(prev>=0&&prev!==hi){const pv=S[prev];setTimeout(()=>{pv.classList.remove("on");V[prev].pause();try{V[prev].currentTime=0}catch(e){}},80)}
  warm(hi+1);warm(hi+2);
- setTimeout(()=>go(hi+1),Math.max(1200,HR[hi][1]*1000-250))};
+ /* cut by the clip's own clock, ~0.3s before its end, so it never freezes on the last frame */
+ const v=V[hi],me=++watch,end=Math.min(HR[hi][1],v.duration||HR[hi][1]);
+ const tick=()=>{if(me!==watch)return;if(v.currentTime>=end-0.32||v.ended){go(hi+1);return}
+  v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):setTimeout(tick,40)};tick()};
 /* switch only when the next clip is actually playing, so there are no black gaps */
-const go=n=>{const k=(n+HR.length)%HR.length;const v=V[k];v.preload="auto";try{v.currentTime=0}catch(e){}
+const go=n=>{const k=(n+HR.length)%HR.length;want=k;const v=V[k];v.preload="auto";try{if(v.currentTime>0.2)v.currentTime=0}catch(e){}
  let done=false;const fire=()=>{if(done)return;done=true;show(k)};
- /* reveal only after the clip's frames are really advancing (no frozen first frame) */
- const moving=()=>{if(v.currentTime>0.06)fire();else if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(moving);else setTimeout(moving,30)};
+ const moving=()=>{if(done)return;if(v.currentTime>0.04)fire();else if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(moving);else setTimeout(moving,30)};
  v.play().then(moving).catch(()=>{v.addEventListener("playing",moving,{once:true})});
  setTimeout(()=>{if(!done){ if(v.readyState>=2&&!v.paused)fire(); else go(k+1)}},3000)};
 warm(0);warm(1);go(0);

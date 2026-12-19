@@ -170,11 +170,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 /* hero: montage of shots from docs + fiction */
 const ORDER=["נעמי שמר: בין דשא לאבן","One Day in October","קורין אלאל – סיבוב פרידה","בית לחם","ימי הפיק","גשם בעיניים","מישהו לרוץ איתו","בתולים","מיסטר גאגא","שמיים אדומים","אורנה ואלה","Dead Women Walking","מי יאהב אותי עכשיו?","תמרות עשן","אייכמן – ההקלטות האבודות"];
+const HSRC={"תמרות עשן":"img/tr/hero-tam.mp4"};
+/* start point (sec) inside each clip: clean shots only; null = random */
+const HST={"One Day in October":0.1,"בית לחם":5.2,"מישהו לרוץ איתו":8.8,"בתולים":3.0,"מיסטר גאגא":7.9,"שמיים אדומים":0.1,"אורנה ואלה":1.5,"Dead Women Walking":0.1,"מי יאהב אותי עכשיו?":0.1,"אייכמן – ההקלטות האבודות":7.8,"תמרות עשן":0};
 const HS=ORDER.map(n=>feat.find(r=>r.he===n)).filter(r=>r&&(r.loop||r.tl));const sl=document.getElementById("slides");
-sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="${r.loop||r.tl}"></video></div>`).join("");
+sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted playsinline preload="${i<2?"auto":"none"}" src="${HSRC[r.he]||r.loop||r.tl}"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];
 const go=n=>{const prev=hi;hi=(n+HS.length)%HS.length;const v=S[hi].querySelector("video");v.preload="auto";
- const dur=v.duration||10;try{v.currentTime=Math.max(0,Math.random()*Math.max(0,dur-5))}catch(e){}v.play().catch(()=>{});S[hi].classList.add("on");
+ const dur=v.duration||10,st=HST[HS[hi].he];try{v.currentTime=st!=null?st:Math.max(0,Math.random()*Math.max(0,dur-5))}catch(e){}v.play().catch(()=>{});S[hi].classList.add("on");
  if(prev>=0){const pv=S[prev];pv.classList.remove("on");setTimeout(()=>pv.querySelector("video").pause(),1200)}
  const nx=S[(hi+1)%HS.length].querySelector("video");if(nx.preload!=="auto"){nx.preload="auto";nx.load()}
  setTimeout(()=>go(hi+1),3800)};

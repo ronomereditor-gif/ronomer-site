@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 html[data-l=he] [lang=en],html[data-l=en] [lang=he]{display:none!important}
 .wrap{padding:0 clamp(18px,3.2vw,52px)}
 /* header */
-header.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,2.6vw,34px) clamp(18px,3.2vw,52px);pointer-events:none}
+header.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:flex-end;align-items:center;padding:clamp(18px,2.6vw,34px) clamp(18px,3.2vw,52px);pointer-events:none}
 header.top>*{pointer-events:auto}
 header.top{transition:background .3s,padding .3s}header.top.sc{background:#000e;backdrop-filter:blur(8px);padding-top:14px;padding-bottom:14px}
 .logo{font-weight:900;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1}
@@ -24,7 +24,7 @@ header.top{transition:background .3s,padding .3s}header.top.sc{background:#000e;
 nav.mn{display:flex;gap:clamp(14px,2vw,30px);font-weight:600;font-size:14px}
 nav.mn a,nav.mn button{opacity:.85;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
 nav.mn a:hover,nav.mn button:hover{opacity:1}
-@media(max-width:720px){nav.mn .hm{display:none}}
+@media(max-width:720px){nav.mn{gap:16px;font-size:13px}}
 /* hero */
 .hero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#000}
 .hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
@@ -34,15 +34,19 @@ nav.mn a:hover,nav.mn button:hover{opacity:1}
 html[dir=rtl] .hero::after{background:linear-gradient(270deg,#000a 0%,#0004 45%,#0000 70%),linear-gradient(#0000 60%,#000c)}
 .hero .cap{position:absolute;z-index:2;inset-inline-start:clamp(18px,3.2vw,52px);top:50%;transform:translateY(-50%);max-width:min(760px,86vw)}
 .hero h1{margin:0;font-weight:900;font-size:clamp(46px,7.4vw,118px);line-height:.95;letter-spacing:-.025em}
-.hero .wt{display:block;font-weight:800;font-size:clamp(30px,4.6vw,72px);line-height:1;letter-spacing:-.02em;margin-top:.12em;min-height:1em;transition:opacity .5s}
-.hero .rl{margin-top:18px;font-weight:400;font-size:clamp(14px,1.3vw,17px);color:#ddd8cf}
+.hero .tg{font-weight:800;font-size:clamp(30px,4.6vw,72px);line-height:1;margin-top:.12em;letter-spacing:-.02em}
+.hero .nw{position:absolute;z-index:3;inset-inline-end:clamp(18px,3.2vw,52px);bottom:clamp(54px,8vh,84px);text-align:end;max-width:min(460px,60vw)}
+.hero .wt{display:block;font-weight:700;font-size:clamp(16px,1.5vw,21px);line-height:1.15;min-height:1.15em;transition:opacity .5s}
+.hero .rl{margin-top:4px;font-weight:400;font-size:clamp(13px,1.1vw,15px);color:#cfcac2;transition:opacity .5s}
 .hero .ar{position:absolute;z-index:3;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:34px;cursor:pointer;opacity:.7;padding:20px}
-.hero .ar:hover{opacity:1}.hero .prv{inset-inline-start:0}.hero .nxt{inset-inline-end:0}
+.hero .ar:hover{opacity:1}
+.hero .ar{top:auto;transform:none;bottom:clamp(8px,2.8vh,28px);font-size:24px;padding:6px 10px}.hero .prv{inset-inline-end:calc(clamp(18px,3.2vw,52px) + 172px)}.hero .nxt{inset-inline-end:calc(clamp(18px,3.2vw,52px) + 138px)}
+@media(max-width:720px){.hero .nw{bottom:64px;max-width:80vw}.hero .bt{display:none!important}}
 .hero .bt{position:absolute;z-index:3;bottom:clamp(20px,4vh,40px);inset-inline-start:clamp(18px,3.2vw,52px);display:flex;gap:26px;font-weight:600;font-size:14px}
 .hero .dots{position:absolute;z-index:3;bottom:clamp(24px,4.4vh,44px);inset-inline-end:clamp(18px,3.2vw,52px);display:flex;gap:8px}
 .hero .dots i{width:26px;height:2px;background:#fff5}.hero .dots i.on{background:#fff}
 /* intro + awards */
-.intro{padding:clamp(56px,8vw,110px) 0 clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.intro{padding:clamp(44px,6vw,80px) 0 clamp(30px,4vw,50px);display:flex}
 @media(max-width:860px){.intro{grid-template-columns:1fr}}
 .intro p{margin:0;font-size:clamp(20px,2.1vw,30px);font-weight:400;line-height:1.3;max-width:28ch}
 .aw2{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
@@ -102,13 +106,13 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 <body>
 <div id="lb" hidden role="dialog" aria-modal="true"><button class="x" aria-label="סגירה">×</button><div class="in"></div></div>
 <header class="top">
-  <a class="logo" href="#top"><span lang="he">רון עומר<i>.</i></span><span lang="en">Ron Omer<i>.</i></span></a>
   <nav class="mn"><a class="hm" href="#work"><span lang="he">עבודות</span><span lang="en">Work</span></a><a class="hm" href="screenings.html"><span lang="he">הקרנות</span><span lang="en">Screenings</span></a><a class="hm" href="#about"><span lang="he">אודות</span><span lang="en">About</span></a><a href="#contact"><span lang="he">צור קשר</span><span lang="en">Contact</span></a><button id="lang"><span lang="he">EN</span><span lang="en">עב</span></button></nav>
 </header>
 
 <section class="hero" id="top">
   <div id="slides"></div>
-  <div class="cap"><h1><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></h1><span class="wt" id="wt"></span><div class="rl" id="rl"></div></div>
+  <div class="cap"><h1><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></h1><div class="tg"><span lang="he">עורך ויוצר דוקומנטרי</span><span lang="en">Documentary Editor &amp; Filmmaker</span></div></div>
+  <div class="nw"><span class="wt" id="wt"></span><div class="rl" id="rl"></div></div>
   <button class="ar prv" aria-label="הקודם">‹</button><button class="ar nxt" aria-label="הבא">›</button>
   <div class="bt"><a href="#work"><span lang="he">עבודות</span><span lang="en">Work</span></a><a href="#about"><span lang="he">אודות</span><span lang="en">Bio</span></a><a href="https://www.imdb.com/name/nm0648392" target="_blank" rel="noopener">IMDb</a></div>
   <div class="dots" id="dots"></div>
@@ -116,7 +120,6 @@ footer{padding:26px 0;color:var(--mute);font-size:13px;text-align:center}
 
 <div class="wrap">
   <div class="intro">
-    <p><span lang="he">רון עומר — עורך ויוצר דוקומנטרי</span><span lang="en">Ron Omer — Documentary Editor &amp; Filmmaker</span></p>
     <div class="aw2"><div><b>5</b><span lang="he">פרסי האקדמיה</span><span lang="en">Academy Awards</span></div><div><b>2</b><span lang="he">פרסי אופיר</span><span lang="en">Ophir Awards</span></div><div><b>3</b><span lang="he">פרסי טלוויזיה</span><span lang="en">TV Awards</span></div><div><b>22</b><span lang="he">עבודות</span><span lang="en">Works</span></div></div>
   </div>
   <section id="work">
@@ -186,7 +189,7 @@ const HS=feat.filter(r=>r.loop);const sl=document.getElementById("slides"),dots=
 sl.innerHTML=HS.map((r,i)=>`<div class="sl"><video muted loop playsinline preload="${i?"none":"auto"}" poster="${r.wide}" src="${r.loop}"></video></div>`).join("");
 dots.innerHTML=HS.map(()=>"<i></i>").join("");
 let hi=-1,ht;const S=[...sl.children],D=[...dots.children],wt=document.getElementById("wt"),rl=document.getElementById("rl");
-const go=n=>{if(hi>=0){S[hi].classList.remove("on");D[hi].classList.remove("on");setTimeout((v=>()=>v.pause())(S[hi].querySelector("video")),1400)}hi=(n+HS.length)%HS.length;const v=S[hi].querySelector("video");v.preload="auto";v.currentTime=0;v.play().catch(()=>{});S[hi].classList.add("on");D[hi].classList.add("on");wt.style.opacity=0;setTimeout(()=>{wt.innerHTML=bi(HS[hi].he,HS[hi].en);rl.innerHTML=bi(HS[hi].mhe,HS[hi].men);wt.style.opacity=1},300);clearTimeout(ht);ht=setTimeout(()=>go(hi+1),9000)};
+const go=n=>{if(hi>=0){S[hi].classList.remove("on");D[hi].classList.remove("on");setTimeout((v=>()=>v.pause())(S[hi].querySelector("video")),1400)}hi=(n+HS.length)%HS.length;const v=S[hi].querySelector("video");v.preload="auto";v.currentTime=0;v.play().catch(()=>{});S[hi].classList.add("on");D[hi].classList.add("on");wt.style.opacity=rl.style.opacity=0;setTimeout(()=>{wt.innerHTML=bi(HS[hi].he,HS[hi].en);rl.innerHTML=bi(HS[hi].mhe,HS[hi].men);wt.style.opacity=rl.style.opacity=1},500);clearTimeout(ht);ht=setTimeout(()=>go(hi+1),9000)};
 document.querySelector(".hero .nxt").onclick=()=>go(hi+1);document.querySelector(".hero .prv").onclick=()=>go(hi-1);go(0);
 /* grid */
 const g=document.getElementById("grid");

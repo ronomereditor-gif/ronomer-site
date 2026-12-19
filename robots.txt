@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fonts.html
+
+Sitemap: https://ronomer.com/sitemap.xml

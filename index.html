@@ -83,6 +83,12 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 .feat .pf img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .feat .pf img.fit{object-fit:contain}
 .feat a:hover .pf img{transform:scale(1.03)}
+.feat .card{background:radial-gradient(120% 90% at 30% 15%,color-mix(in srgb,var(--c) 85%,#fff 15%),var(--c) 45%,#050505 100%);display:flex;align-items:flex-end;position:relative}
+.feat .card::before{content:"";position:absolute;inset:14px;border:1px solid #ffffff22}
+.feat .card::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px)}
+.feat .ct{position:relative;z-index:1;padding:28px 26px;display:flex;flex-direction:column;gap:10px}
+.feat .cn{font-size:clamp(26px,2.6vw,36px);font-weight:700;line-height:1.05;color:#f2efe9}
+.feat .cr{font-size:12px;letter-spacing:.04em;color:#ffffffa0}
 .feat h2{font-size:clamp(18px,1.8vw,22px);font-weight:400;margin-top:14px}
 .feat .m{font-size:14px;color:var(--mute);margin-top:4px}
 </style>
@@ -93,15 +99,8 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 <style>
 .block{padding:clamp(64px,9vw,120px) 0}
 .label{font-size:14px;color:var(--mute);margin-bottom:28px}
-.edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 40px}
-.edgrid>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:18px 0}
-.edgrid h3{font-size:clamp(19px,2vw,24px);font-weight:300}
-.edgrid .m{font-size:14px;color:var(--mute);text-align:end}
 </style>
-<section class="block"><div class="wrap">
-  <div class="label"><span lang="he">עריכה · קולנוע וטלוויזיה</span><span lang="en">Editing · film and television</span></div>
-  <div class="edgrid" id="ed"></div>
-</div></section>
+<div style="height:clamp(48px,7vw,90px)"></div>
 
 <style>
 .marks{border-block:1px solid var(--line);padding:34px 0}
@@ -195,22 +194,21 @@ const feat=[
  {he:"ימי הפיק",en:"Pick's Days",mhe:"בימוי שותף, תסריט ועריכה · תיעודי · צביקה פיק",men:"Co-director, writer, editor · Documentary · Zvika Pick",img:"img/f-peak.jpg"},
  {he:"אורנה ואלה",en:"Orna and Ella",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-orna.jpg"},
  {he:"מנאייכ",en:"Manayek",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-manayek.jpg",fit:1},
- {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/poster-he.jpg",imgEn:"img/poster-en.jpg",href:"#screenings"}
+ {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/poster-he.jpg",imgEn:"img/poster-en.jpg",href:"#screenings"},
+ {he:"בית לחם",en:"Bethlehem",mhe:"עריכה · עלילתי · 2013",men:"Editor · Feature · 2013",card:"#3a2418"},
+ {he:"מישהו לרוץ איתו",en:"Someone to Run With",mhe:"עריכה · עלילתי · 2006",men:"Editor · Feature · 2006",card:"#16283a"},
+ {he:"מיסטר גאגא",en:"Mr. Gaga",mhe:"עריכה · תיעודי",men:"Editor · Documentary",card:"#2b2b2e"},
+ {he:"הכל דבש",en:"Hakol Dvash",mhe:"עריכה",men:"Editor",card:"#3a3214"},
+ {he:"תמרות עשן",en:"Tamarot Ashan",mhe:"עריכה",men:"Editor",card:"#2a1a2c"}
 ];
-const ed=[
- {he:"בית לחם",en:"Bethlehem",mhe:"עריכה · עלילתי · 2013",men:"Editor · Feature · 2013"},
- {he:"מישהו לרוץ איתו",en:"Someone to Run With",mhe:"עריכה · עלילתי · 2006",men:"Editor · Feature · 2006"},
- {he:"מיסטר גאגא",en:"Mr. Gaga",mhe:"עריכה · תיעודי",men:"Editor · Documentary"},
- {he:"הכל דבש",en:"Hakol Dvash",mhe:"עריכה",men:"Editor"},
- {he:"תמרות עשן",en:"Tamarot Ashan",mhe:"עריכה",men:"Editor"}
-];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 const ph=bi("סטיל מהסרט","Film still");
 const bg=(r,fb)=>r.img?`background-image:url('${encodeURI(r.img)}')`:`background:radial-gradient(110% 120% at 70% 30%,${fb},#050505 75%)`;
 const im=(src,cls,l)=>`<img${l?` lang="${l}"`:""} class="${cls}" src="${encodeURI(src)}" alt="" loading="lazy">`;
-document.getElementById("feat").innerHTML=feat.map(r=>`<a href="${r.href||"#contact"}"><div class="pf">${r.imgEn?im(r.img,"","he")+im(r.imgEn,"","en"):im(r.img,r.fit?"fit":"")}</div><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></a>`).join("");
-document.getElementById("ed").innerHTML=ed.map(r=>`<div><h3>${bi(r.he,r.en)}</h3><div class="m">${bi(r.mhe,r.men)}</div></div>`).join("");
+document.getElementById("feat").innerHTML=feat.map(r=>`<a href="${r.href||"#contact"}"><div class="pf${r.card?" card":""}"${r.card?` style="--c:${r.card}"`:""}>${r.card?`<div class="ct"><span class="cn">${bi(r.he,r.en)}</span><span class="cr">${bi("עריכה: רון עומר","Edited by Ron Omer")}</span></div>`:r.imgEn?im(r.img,"","he")+im(r.imgEn,"","en"):im(r.img,r.fit?"fit":"")}</div><h2>${bi(r.he,r.en)}</h2><div class="m">${bi(r.mhe,r.men)}</div></a>`).join("");
+
 const sl=[...document.querySelectorAll("#reel .sl")];let si=0;sl[0].classList.add("on");
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].classList.add("on")},5000);
 

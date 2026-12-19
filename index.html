@@ -65,14 +65,16 @@ nav .links a{text-decoration:none;color:#cfcbc4}nav .links a:hover{color:#fff}
 #reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#000)}
 @media(max-width:720px){#reel .ps{inset-inline-end:auto;left:50%;right:auto;top:44%;transform:translate(-50%,-50%);height:58vh;max-width:78vw}}
 .hero .cap{position:relative;z-index:2;padding-bottom:clamp(36px,8vh,80px);width:100%}
-.hero h1{font-size:clamp(15px,1.6vw,18px);font-weight:400;color:#d8d4cc}
+.hero h1{font-size:clamp(48px,9vw,120px);font-weight:300;line-height:1;letter-spacing:-.02em;color:#fff}
+.hero .sub{font-size:clamp(18px,2.2vw,28px);font-weight:300;color:#e4e0d8;max-width:none;margin:14px 0 0;line-height:1.3}
 .hero p{font-size:clamp(30px,5vw,58px);font-weight:300;line-height:1.1;max-width:15ch;margin:10px 0 0}
 .hero .play{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;text-decoration:none;border-bottom:1px solid #fff6;padding-bottom:4px}
 </style>
 <header class="hero" id="top">
   <div class="frame" id="reel"><div class="sl"><img class="st" src="img/f-naomi.jpg" alt="נעמי שמר: בין דשא לאבן"></div><div class="sl"><img class="st" src="img/f-peak.jpg" alt="ימי הפיק"></div><div class="sl"><img class="st" src="img/f-korin.jpg" alt="קורין אלאל – סיבוב פרידה"></div><div class="sl"><img class="st" src="img/f-geshem.jpg" alt="גשם בעיניים"></div></div>
   <div class="wrap cap">
-    <h1><span lang="he">רון עומר · במאי ועורך</span><span lang="en">Ron Omer · Director &amp; Editor</span></h1>
+    <h1><span lang="he">רון עומר</span><span lang="en">Ron Omer</span></h1>
+    <p class="sub"><span lang="he">עורך ובמאי סרטים עלילתיים ודוקומנטריים</span><span lang="en">Editor and director of fiction and documentary films</span></p>
     <a class="play" href="#work"><span lang="he">לעבודות ↓</span><span lang="en">See the work ↓</span></a>
   </div>
 </header>
@@ -171,10 +173,20 @@ const feat=[
  {he:"קורין אלאל – סיבוב פרידה",en:"Korin Allal – Farewell Tour",mhe:"יוצר ועורך · סדרה תיעודית",men:"Creator & editor · Documentary series",img:"img/poster-korin.jpg",yt:"hLbVn_TzDUk"},
  {he:"One Day in October",en:"One Day in October",mhe:"עריכה · סדרה · בימוי: עודד דוידוב · HBO Max",men:"Editor · Series · Dir. Oded Davidoff · HBO Max",img:"img/poster-odio.jpg",yt:"5dnWHUmlN_I"},
  {he:"אורנה ואלה",en:"Orna and Ella",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-orna.jpg",yt:"JLOj9D-KsAY"},
+ {he:"Eyes Wide Open",en:"Eyes Wide Open",mhe:"עריכה · תיעודי · 2024",men:"Editor · Documentary · 2024",card:"#2a2622"},
  {he:"ימי הפיק",en:"Pick's Days",mhe:"בימוי שותף, תסריט ועריכה · תיעודי · צביקה פיק",men:"Co-director, writer, editor · Documentary · Zvika Pick",img:"img/poster-peak.jpg",yt:"eQJVBiXTGbQ"},
+ {he:"שמיים אדומים",en:"Red Skies",mhe:"עריכה · סדרה · 2023",men:"Editor · Series · 2023",img:"img/poster-redskies.jpg"},
  {he:"מנאייכ",en:"Manayek",mhe:"עריכה · סדרה · עונות 1–2",men:"Editor · Series · Seasons 1–2",img:"img/poster-manayek.jpg",fit:1},
+ {he:"בתולים",en:"Virginity",mhe:"עריכה · עלילתי · בימוי: מאור זגורי · 2022",men:"Editor · Feature · Dir. Maor Zagouri · 2022",img:"img/poster-virginity.jpg"},
+ {he:"Mini DV",en:"Mini DV",mhe:"עריכה · תיעודי · בימוי: שאולי מלמד · 2022",men:"Editor · Documentary · Dir. Shauly Melamed · 2022",img:"img/poster-minidv.jpg"},
+ {he:"אייכמן – ההקלטות האבודות",en:"The Devil's Confession: The Lost Eichmann Tapes",mhe:"עריכה · סדרה תיעודית · בימוי: יריב מוזר · 2022",men:"Editor · Docuseries · Dir. Yariv Mozer · 2022",img:"img/poster-eichmann.jpg"},
  {he:"זרים מושלמים",en:"Perfect Strangers",mhe:"עריכה · עלילתי · בימוי: ליאור אשכנזי",men:"Editor · Feature · Dir. Lior Ashkenazi",img:"img/poster-zarim.jpg",yt:"iR1ye2KCCcE"},
  {he:"גשם בעיניים",en:"Rain in Her Eyes",mhe:"בימוי, תסריט ועריכה · תיעודי · 2020",men:"Director, writer, editor · Documentary · 2020",img:"img/poster-he.jpg",imgEn:"img/poster-en.jpg",href:"screenings.html",mp4:"img/trailer-geshem.mp4"},
+ {he:"שיר ערש לעמק",en:"A Lullaby for the Valley",mhe:"עריכה · תיעודי · בימוי: בן שני · 2020",men:"Editor · Documentary · Dir. Ben Shani · 2020",img:"img/poster-lullaby.jpg"},
+ {he:"Dead Women Walking",en:"Dead Women Walking",mhe:"עריכה · עלילתי · בימוי: הגר בן אשר · 2018",men:"Editor · Feature · Dir. Hagar Ben-Asher · 2018",img:"img/poster-deadwomen.jpg"},
+ {he:"שיחת בנות",en:"Girl Talk",mhe:"עריכה · סדרה תיעודית · 2017",men:"Editor · Docuseries · 2017",card:"#3a1e2a"},
+ {he:"מי יאהב אותי עכשיו?",en:"Who's Gonna Love Me Now?",mhe:"עריכה · תיעודי · 2016",men:"Editor · Documentary · 2016",img:"img/poster-whos.jpg"},
+ {he:"הדוקומנטריסטים",en:"The Documentarists",mhe:"עריכה · סדרה תיעודית · 2016",men:"Editor · Docuseries · 2016",card:"#1e2a30"},
  {he:"מיסטר גאגא",en:"Mr. Gaga",mhe:"עריכה · תיעודי",men:"Editor · Documentary",img:"img/poster-gaga.jpg",yt:"F6gd8xpFMsM"},
  {he:"בית לחם",en:"Bethlehem",mhe:"עריכה · עלילתי · 2013",men:"Editor · Feature · 2013",img:"img/poster-bethlehem.jpg",yt:"hvCEFpZw_N4"},
  {he:"תמרות עשן",en:"Pillars of Smoke",mhe:"עריכה · סדרה",men:"Editor · Series",img:"img/poster-tamarot.jpg"},

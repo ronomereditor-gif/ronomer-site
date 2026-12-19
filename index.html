@@ -39,7 +39,7 @@ nav.mn a:hover,nav.mn button:hover{opacity:1}
 @media(max-width:720px){nav.mn{gap:16px;font-size:13px}}
 /* hero */
 .hero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#000}
-.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.hero .sl{position:absolute;inset:0;opacity:0}
 .hero .sl.on{opacity:1}
 .hero video,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0%,#0004 45%,#0000 70%),linear-gradient(#0000 60%,#000c);pointer-events:none}
@@ -181,13 +181,13 @@ const feat=feat0.map(r=>{const o={...r};if(TL[o.he])o.tl=`img/tr/tr-${TL[o.he]}.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 /* hero: curated montage of aesthetic shots (docs + fiction) */
-const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h19",2.9],["h07",3.4],["h27",4.8],["h01",4.0],["h06",3.7],["h28",2.0],["h16",3.4],["h09",1.6],["h26",3.5],["h12",3.8]];
+const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h19",2.9],["h07",3.4],["h27",2.7],["h01",4.0],["h06",3.7],["h28",2.0],["h16",3.4],["h09",1.6],["h26",3.5],["h12",3.8]];
 const sl=document.getElementById("slides");
 sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<3?"auto":"none"}" src="img/hero/${n}.mp4"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];const V=S.map(s=>s.querySelector("video"));
 const warm=k=>{const v=V[k%HR.length];if(v.preload!=="auto"){v.preload="auto";v.load()}};
 let zz=1;const show=k=>{const prev=hi;hi=k;S[hi].style.zIndex=++zz;S[hi].classList.add("on");
- if(prev>=0&&prev!==hi){const pv=S[prev];setTimeout(()=>{pv.classList.remove("on");V[prev].pause()},600)}
+ if(prev>=0&&prev!==hi){const pv=S[prev];setTimeout(()=>{pv.classList.remove("on");V[prev].pause()},80)}
  warm(hi+1);warm(hi+2);
  setTimeout(()=>go(hi+1),Math.max(1200,HR[hi][1]*1000-250))};
 /* switch only when the next clip is actually playing, so there are no black gaps */

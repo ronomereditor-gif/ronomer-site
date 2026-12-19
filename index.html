@@ -184,7 +184,7 @@ const feat=feat0.map(r=>{const o={...r};if(TL[o.he])o.tl=`img/tr/tr-${TL[o.he]}.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const bi=(h,e)=>`<span lang="he">${esc(h)}</span><span lang="en">${esc(e)}</span>`;
 /* hero: curated montage of aesthetic shots (docs + fiction) */
-const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h44",2.4],["h19",2.9],["h45",1.8],["h07",3.4],["h27",5.0],["h01",4.0],["h06",3.7],["h38",2.7],["h16",3.4],["h43",4.0],["h31",3.8]];
+const HR=[["h05",3.4],["h08",4.6],["h03",4.3],["h44",2.4],["h49",2.9],["h45",1.8],["h07",3.4],["h27",5.0],["h01",4.0],["h46",3.7],["h47",2.7],["h16",3.4],["h48",4.0],["h31",3.8]];
 const sl=document.getElementById("slides");
 sl.innerHTML=HR.map(([n],i)=>`<div class="sl"><video muted playsinline preload="${i<3?"auto":"none"}" src="img/hero/${n}.mp4?v=2026121922"></video></div>`).join("");
 let hi=-1;const S=[...sl.children];const V=S.map(s=>s.querySelector("video"));
